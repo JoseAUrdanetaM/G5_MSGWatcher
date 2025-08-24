@@ -1,0 +1,54 @@
+﻿@model IEnumerable<Microservices.Web.Models.Movie.MovieDto>
+@{
+    ViewData["Title"] = "Películas"; 
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h2 class="mb-0">Películas</h2>
+    <a class="btn btn-success" asp-action="MovieCreate">Nueva Película</a>
+</div>
+
+<form method="get" class="mb-3">
+    <div class="input-group">
+        <input name="q" class="form-control" placeholder="Buscar por título..." />
+        <button class="btn btn-primary">Buscar</button>
+    </div>
+</form>
+
+@if (TempData["success"] != null)
+{
+    <div class="alert alert-success">@TempData["success"]</div>
+}
+@if (TempData["error"] != null)
+{
+    <div class="alert alert-danger">@TempData["error"]</div>
+}
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-info">No hay películas para mostrar.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+        @foreach (var g in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <img class="card-img-top" src="@(!string.IsNullOrEmpty(g.ImageUrl) ? g.ImageUrl : "https://placehold.co/600x400")" alt="@g.MovieTitle" />
+                    <div class="card-body">
+                        <h5 class="card-title mb-1">@g.MovieTitle</h5>
+                        <p class="mb-1"><strong>Año:</strong> @g.ReleaseYear</p>
+                        <p class="mb-1"><strong>Publisher:</strong> @g.Publisher</p>
+                        <p class="text-muted mb-0" style="min-height:2.5rem"><small>@g.Genres</small></p>
+                    </div>
+                    <div class="card-footer d-flex gap-2">
+                        <a class="btn btn-sm btn-primary" asp-action="MovieDetails" asp-route-id="@g.MovieServiceId">Ver</a>
+                        <a class="btn btn-sm btn-warning" asp-action="MovieUpdate" asp-route-movieServiceId="@g.MovieServiceId">Editar</a>
+                        <a class="btn btn-sm btn-danger" asp-action="MovieDelete" asp-route-movieServiceId="@g.MovieServiceId">Eliminar</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

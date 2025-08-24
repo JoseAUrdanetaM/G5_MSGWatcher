@@ -1,0 +1,18 @@
+﻿@model Microservices.Web.Models.Series.SeriesRegisterDto
+@{
+    ViewData["Title"] = "Editar serie";
+}
+<h2>Editar serie</h2>
+
+<form asp-action="SeriesEdit" method="post">
+    <input type="hidden" asp-for="SeriesServiceId" />
+    <partial name="_SeriesForm" model="Model" />
+    <div class="mt-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <a class="btn btn-secondary" asp-action="SeriesIndex">Volver</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

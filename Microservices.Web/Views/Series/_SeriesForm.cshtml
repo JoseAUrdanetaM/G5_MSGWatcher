@@ -1,0 +1,31 @@
+﻿@model Microservices.Web.Models.Series.SeriesRegisterDto
+
+<div class="mb-3">
+    <label asp-for="SeriesTitle" class="form-label">Título</label>
+    <input asp-for="SeriesTitle" class="form-control" />
+    <span asp-validation-for="SeriesTitle" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="ReleaseYear" class="form-label">Año</label>
+    <input asp-for="ReleaseYear" class="form-control" />
+    <span asp-validation-for="ReleaseYear" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="FirstAired" class="form-label">Lanzamiento</label>
+    <input asp-for="FirstAired" class="form-control" />
+    <span asp-validation-for="FirstAired" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Genres" class="form-label">Géneros</label>
+    <input asp-for="Genres" class="form-control" />
+    <span asp-validation-for="Genres" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="ImageUrl" class="form-label">Imagen (URL)</label>
+    <input asp-for="ImageUrl" class="form-control" />
+    <span asp-validation-for="ImageUrl" class="text-danger"></span>
+</div>

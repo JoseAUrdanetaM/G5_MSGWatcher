@@ -1,0 +1,31 @@
+﻿@model Microservices.Web.Models.Movie.MovieDto
+@{
+    ViewData["Title"] = "Detalle de película";
+}
+<h2>@Model.MovieTitle</h2>
+
+<div class="row mt-3">
+    <div class="col-md-5">
+        <img class="img-fluid rounded shadow-sm"
+             src="@(!string.IsNullOrEmpty(Model.ImageUrl) ? Model.ImageUrl : "https://placehold.co/600x400")"
+             alt="@Model.MovieTitle" />
+    </div>
+    <div class="col-md-7">
+        <dl class="row">
+            <dt class="col-sm-3">Año</dt>
+            <dd class="col-sm-9">@Model.ReleaseYear</dd>
+
+            <dt class="col-sm-3">Publisher</dt>
+            <dd class="col-sm-9">@Model.Publisher</dd>
+
+            <dt class="col-sm-3">Géneros</dt>
+            <dd class="col-sm-9">@Model.Genres</dd>
+        </dl>
+
+        <div class="d-flex gap-2 mt-3">
+            <a class="btn btn-secondary" asp-action="MovieIndex">Volver</a>
+            <a class="btn btn-warning" asp-action="MovieUpdate" asp-route-movieId="@Model.MovieServiceId">Editar</a>
+            <a class="btn btn-danger" asp-action="MovieDelete" asp-route-movieId="@Model.MovieServiceId">Eliminar</a>
+        </div>
+    </div>
+</div>

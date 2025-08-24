@@ -1,0 +1,31 @@
+﻿@model Microservices.Web.Models.Movie.MovieRegisterDto
+
+<div class="mb-3">
+    <label asp-for="MovieTitle" class="form-label">Título</label>
+    <input asp-for="MovieTitle" class="form-control" />
+    <span asp-validation-for="MovieTitle" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="ReleaseYear" class="form-label">Año</label>
+    <input asp-for="ReleaseYear" class="form-control" />
+    <span asp-validation-for="ReleaseYear" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Publisher" class="form-label">Publisher</label>
+    <input asp-for="Publisher" class="form-control" />
+    <span asp-validation-for="Publisher" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Genres" class="form-label">Géneros</label>
+    <input asp-for="Genres" class="form-control" />
+    <span asp-validation-for="Genres" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="ImageUrl" class="form-label">Imagen (URL)</label>
+    <input asp-for="ImageUrl" class="form-control" />
+    <span asp-validation-for="ImageUrl" class="text-danger"></span>
+</div>

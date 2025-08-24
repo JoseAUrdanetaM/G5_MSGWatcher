@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="py-5 text-center">
+    <h1 class="display-5 fw-bold">Catálogo de Películas, Series y Videojuegos</h1>
+    <p class="lead mt-3">Proyecto MVC + Microservicios (.NET 8)</p>
+
+    <div class="d-flex justify-content-center gap-3 mt-4">
+        <a class="btn btn-primary btn-lg" asp-controller="Game" asp-action="GameIndex">
+            Ver Videojuegos
+        </a>
+
+        <a class="btn btn-primary btn-lg" asp-controller="Movie" asp-action="MovieIndex">
+            Ver Películas
+        </a>
+
+        <a class="btn btn-primary btn-lg" asp-controller="Series" asp-action="SeriesIndex">
+            Ver Series
+        </a>
+    </div>
+
+    @if (TempData["success"] != null)
+    {
+        <div class="alert alert-success mt-4">@TempData["success"]</div>
+    }
+    @if (TempData["error"] != null)
+    {
+        <div class="alert alert-danger mt-4">@TempData["error"]</div>
+    }
+</div>

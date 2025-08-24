@@ -1,0 +1,18 @@
+﻿@model Microservices.Web.Models.Movie.MovieRegisterDto
+@{
+    ViewData["Title"] = "Editar Película";
+}
+<h2>Editar Película</h2>
+
+<form asp-action="MovieEdit" method="post">
+    <input type="hidden" asp-for="MovieServiceId" />
+    <partial name="_MovieForm" model="Model" />
+    <div class="mt-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <a class="btn btn-secondary" asp-action="MovieIndex">Volver</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

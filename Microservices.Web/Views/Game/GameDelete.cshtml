@@ -1,0 +1,20 @@
+﻿@model Microservices.Web.Models.Game.GameDto
+@{
+    ViewData["Title"] = "Eliminar juego";
+}
+<h2 class="text-danger">Eliminar juego</h2>
+<p>¿Estás seguro que deseas eliminar <strong>@Model.GameTitle</strong>?</p>
+
+<dl class="row">
+    <dt class="col-sm-3">Año</dt>
+    <dd class="col-sm-9">@Model.ReleaseYear</dd>
+    <dt class="col-sm-3">Desarrollador</dt>
+    <dd class="col-sm-9">@Model.Developer</dd>
+    <dt class="col-sm-3">Géneros</dt>
+    <dd class="col-sm-9">@Model.Genres</dd>
+</dl>
+
+<form asp-action="GameDelete" method="post">
+    <input type="hidden" asp-for="GameServiceId" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+</form>

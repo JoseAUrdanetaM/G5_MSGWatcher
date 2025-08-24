@@ -1,0 +1,17 @@
+﻿@model Microservices.Web.Models.Movie.MovieRegisterDto
+@{
+    ViewData["Title"] = "Nueva Película";
+}
+<h2>Nueva película</h2>
+
+<form asp-action="MovieCreate" method="post">
+    <partial name="_MovieForm" model="Model" />
+    <div class="mt-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a class="btn btn-secondary" asp-action="MovieIndex">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

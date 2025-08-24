@@ -1,0 +1,20 @@
+﻿@model Microservices.Web.Models.Series.SeriesDto
+@{
+    ViewData["Title"] = "Eliminar serie";
+}
+<h2 class="text-danger">Eliminar serie</h2>
+<p>¿Estás seguro que deseas eliminar <strong>@Model.SeriesTitle</strong>?</p>
+
+<dl class="row">
+    <dt class="col-sm-3">Año</dt>
+    <dd class="col-sm-9">@Model.ReleaseYear</dd>
+    <dt class="col-sm-3">Lanzamiento</dt>
+    <dd class="col-sm-9">@Model.FirstAired</dd>
+    <dt class="col-sm-3">Géneros</dt>
+    <dd class="col-sm-9">@Model.Genres</dd>
+</dl>
+
+<form asp-action="SeriesDelete" method="post">
+    <input type="hidden" asp-for="SeriesServiceId" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+</form>

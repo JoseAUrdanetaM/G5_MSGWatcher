@@ -1,0 +1,34 @@
+﻿@model Microservices.Web.Models.Game.GameDto
+@{
+    ViewData["Title"] = "Detalle de juego";
+}
+<h2>@Model.GameTitle</h2>
+
+<div class="row mt-3">
+    <div class="col-md-5">
+        <img class="img-fluid rounded shadow-sm"
+             src="@(!string.IsNullOrEmpty(Model.ImageUrl) ? Model.ImageUrl : "https://placehold.co/600x400")"
+             alt="@Model.GameTitle" />
+    </div>
+    <div class="col-md-7">
+        <dl class="row">
+            <dt class="col-sm-3">Año</dt>
+            <dd class="col-sm-9">@Model.ReleaseYear</dd>
+
+            <dt class="col-sm-3">Desarrollador</dt>
+            <dd class="col-sm-9">@Model.Developer</dd>
+
+            <dt class="col-sm-3">Géneros</dt>
+            <dd class="col-sm-9">@Model.Genres</dd>
+
+            <dt class="col-sm-3">Id</dt>
+            <dd class="col-sm-9">@Model.GameServiceId</dd>
+        </dl>
+
+        <div class="d-flex gap-2 mt-3">
+            <a class="btn btn-secondary" asp-action="GameIndex">Volver</a>
+            <a class="btn btn-warning" asp-action="GameUpdate" asp-route-gameServiceId="@Model.GameServiceId">Editar</a>
+            <a class="btn btn-danger" asp-action="GameDelete" asp-route-gameServiceId="@Model.GameServiceId">Eliminar</a>
+        </div>
+    </div>
+</div>

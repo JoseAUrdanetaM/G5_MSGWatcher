@@ -1,0 +1,29 @@
+﻿@model Microservices.Web.Models.Series.SeriesDto
+@{
+    ViewData["Title"] = "Detalle de serie";
+}
+<h2>@Model.SeriesTitle</h2>
+
+<div class="row mt-3">
+    <div class="col-md-5">
+        <img class="img-fluid rounded shadow-sm"
+             src="@(!string.IsNullOrEmpty(Model.ImageUrl) ? Model.ImageUrl : "https://placehold.co/600x400")"
+             alt="@Model.SeriesTitle" />
+    </div>
+    <div class="col-md-7">
+        <dl class="row">
+            <dt class="col-sm-4">Año</dt>
+            <dd class="col-sm-8">@Model.ReleaseYear</dd>
+            <dt class="col-sm-4">Primera emisión</dt>
+            <dd class="col-sm-8">@Model.FirstAired</dd>
+            <dt class="col-sm-4">Géneros</dt>
+            <dd class="col-sm-8">@Model.Genres</dd>
+        </dl>
+
+        <div class="d-flex gap-2">
+            <a class="btn btn-secondary" asp-action="SeriesIndex">Volver</a>
+            <a class="btn btn-warning" asp-action="SeriesUpdate" asp-route-seriesServiceId="@Model.SeriesServiceId">Editar</a>
+            <a class="btn btn-danger" asp-action="SeriesDelete" asp-route-seriesServiceId="@Model.SeriesServiceId">Eliminar</a>
+        </div>
+    </div>
+</div>

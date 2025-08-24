@@ -1,0 +1,6 @@
+@Microservices.Services.SeriesService_HostAddress = http://localhost:5096
+
+GET {{Microservices.Services.SeriesService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

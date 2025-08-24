@@ -1,0 +1,31 @@
+﻿@model Microservices.Web.Models.Game.GameRegisterDto
+
+<div class="mb-3">
+    <label asp-for="GameTitle" class="form-label">Título</label>
+    <input asp-for="GameTitle" class="form-control" />
+    <span asp-validation-for="GameTitle" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="ReleaseYear" class="form-label">Año</label>
+    <input asp-for="ReleaseYear" class="form-control" />
+    <span asp-validation-for="ReleaseYear" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Developer" class="form-label">Desarrollador</label>
+    <input asp-for="Developer" class="form-control" />
+    <span asp-validation-for="Developer" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Genres" class="form-label">Géneros</label>
+    <input asp-for="Genres" class="form-control" />
+    <span asp-validation-for="Genres" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="ImageUrl" class="form-label">Imagen (URL)</label>
+    <input asp-for="ImageUrl" class="form-control" />
+    <span asp-validation-for="ImageUrl" class="text-danger"></span>
+</div>

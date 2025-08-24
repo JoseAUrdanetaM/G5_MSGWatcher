@@ -1,0 +1,18 @@
+﻿@model Microservices.Web.Models.Game.GameRegisterDto
+@{
+    ViewData["Title"] = "Editar juego";
+}
+<h2>Editar juego</h2>
+
+<form asp-action="GameEdit" method="post">
+    <input type="hidden" asp-for="GameServiceId" />
+    <partial name="_GameForm" model="Model" />
+    <div class="mt-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <a class="btn btn-secondary" asp-action="GameIndex">Volver</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
